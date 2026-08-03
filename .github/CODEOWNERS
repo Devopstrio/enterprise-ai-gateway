@@ -1,0 +1,4 @@
+# Codeowners for enterprise-ai-gateway
+*         @Devopstrio/enterprise-ai-gateway-team
+/src/     @Devopstrio/python-architects
+/terraform/ @Devopstrio/platform-team
