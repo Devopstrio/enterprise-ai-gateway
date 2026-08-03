@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: enterprise-ai-gateway
+  labels:
+    name: enterprise-ai-gateway
+    app.kubernetes.io/managed-by: devopstrio
