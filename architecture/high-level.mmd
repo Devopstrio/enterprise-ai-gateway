@@ -1,0 +1,5 @@
+graph TD
+    ClientApps["Enterprise Applications / AI Agents"] --> SecurityGuardrails["PII & Security Guardrails Engine"]
+    SecurityGuardrails --> SemanticCache["Semantic Response Vector Cache"]
+    SemanticCache --> LLMRouter["Multi-Provider LLM Router & Load Balancer"]
+    LLMRouter --> MultiCloudLLMs["Azure OpenAI / AWS Bedrock / GCP Vertex AI Mesh"]

@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant App as Client Application
+    participant Guardrails as Security Guardrails
+    participant Cache as Semantic Vector Cache
+    participant Router as LLM Router
+    participant Provider as Azure OpenAI / AWS Bedrock
+
+    App->>Guardrails: Send LLM Completion Request
+    Guardrails->>Guardrails: Sanitise PII & Evaluate Toxicity (Status: SAFE)
+    Guardrails->>Cache: Vector Similarity Cache Lookup
+    alt Cache Hit (Similarity > 0.90)
+        Cache-->>App: Return Cached Completion Instant Response (<5ms)
+    else Cache Miss
+        Cache->>Router: Forward Request to Multi-Provider Router
+        Router->>Provider: Route LLM Request (gpt-4o)
+        Provider-->>Router: Stream Response Tokens
+        Router-->>App: Return LLM Completion Response
+    end
