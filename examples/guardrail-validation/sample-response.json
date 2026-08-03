@@ -1,0 +1,8 @@
+{
+  "is_safe": false,
+  "pii_detected": true,
+  "sanitized_prompt": "User [REDACTED] is 000-11-2222",
+  "violations": [
+    "PII_SENSITIVE_DATA_DETECTED"
+  ]
+}
